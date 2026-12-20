@@ -1,0 +1,331 @@
+/* Interactive portfolio refinements — loaded after style.css */
+
+.hero-visual {
+    perspective: 1100px;
+    transform-style: preserve-3d;
+}
+
+.profile-card {
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    --lift-z: 0px;
+    transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateZ(var(--lift-z));
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 180ms ease-out, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.profile-card:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow: 0 28px 75px rgba(0, 0, 0, 0.34), 0 0 42px rgba(70, 115, 255, 0.12);
+}
+
+.profile-image,
+.profile-caption,
+.profile-placeholder {
+    transform: translateZ(18px);
+}
+
+.floating-tag {
+    transition: transform 220ms ease-out;
+    will-change: transform;
+}
+
+/* Contact section */
+.contact-modern {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-top: clamp(76px, 10vw, 130px);
+    padding-bottom: clamp(76px, 10vw, 130px);
+}
+
+.contact-modern::before,
+.contact-modern::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+.contact-modern::before {
+    top: 8%;
+    left: -170px;
+    background: #4169ff;
+}
+
+.contact-modern::after {
+    right: -160px;
+    bottom: 0;
+    background: #8a5cf6;
+}
+
+.contact-modern .contact-container {
+    max-width: 980px;
+    text-align: left;
+}
+
+.contact-intro {
+    max-width: 720px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.contact-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 8px 0 14px;
+    color: #9ba9c5;
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.contact-kicker > span,
+.contact-note-dot {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-radius: 50%;
+    background: #6ee7a0;
+    box-shadow: 0 0 13px rgba(110, 231, 160, 0.65);
+}
+
+.contact-modern .contact-intro h2 {
+    margin: 0 auto 18px;
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+}
+
+.contact-modern .contact-intro h2 span {
+    display: block;
+}
+
+.contact-modern .contact-description {
+    max-width: 590px;
+    margin: 0 auto;
+    color: #aab5c9;
+    line-height: 1.8;
+}
+
+.contact-panel {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(28px, 5vw, 58px);
+    padding: clamp(26px, 5vw, 48px);
+    border: 1px solid rgba(155, 174, 211, 0.18);
+    border-radius: 25px;
+    background: linear-gradient(135deg, rgba(26, 36, 58, 0.92), rgba(13, 20, 35, 0.96));
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(16px);
+}
+
+.contact-panel-label {
+    display: block;
+    margin-bottom: 17px;
+    color: #8798b8;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+}
+
+.contact-panel-copy h3 {
+    margin: 0 0 10px;
+    color: #f4f7ff;
+    font-size: clamp(1.35rem, 3vw, 1.8rem);
+    letter-spacing: -0.03em;
+}
+
+.contact-panel-copy > p {
+    max-width: 410px;
+    margin: 0 0 28px;
+    color: #aab5c9;
+    line-height: 1.75;
+}
+
+.contact-email-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 16px;
+    border: 1px solid rgba(140, 164, 211, 0.2);
+    border-radius: 15px;
+    color: #f5f7ff;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.045);
+    transition: transform 220ms ease, border-color 220ms ease, background 220ms ease;
+}
+
+.contact-email-link:hover {
+    transform: translateY(-3px);
+    border-color: rgba(117, 151, 255, 0.55);
+    background: rgba(91, 124, 220, 0.12);
+}
+
+.contact-link-icon {
+    display: grid;
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    place-items: center;
+    border-radius: 12px;
+    color: #dce6ff;
+    background: rgba(91, 124, 220, 0.2);
+    font-size: 1.15rem;
+}
+
+.contact-email-link > span:nth-child(2) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 0.91rem;
+    font-weight: 650;
+}
+
+.contact-email-link small {
+    display: block;
+    margin-bottom: 4px;
+    color: #8fa2c7;
+    font-size: 0.61rem;
+    letter-spacing: 0.12em;
+}
+
+.contact-arrow {
+    margin-left: auto;
+    color: #9fb5ff;
+    font-size: 1.2rem;
+}
+
+.contact-social-area {
+    padding-left: clamp(0px, 3vw, 28px);
+    border-left: 1px solid rgba(155, 174, 211, 0.14);
+}
+
+.contact-modern .contact-links {
+    display: grid;
+    gap: 10px;
+}
+
+.contact-modern .contact-links a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 54px;
+    padding: 10px 13px;
+    border: 1px solid rgba(140, 164, 211, 0.13);
+    border-radius: 13px;
+    color: #dce5f8;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.035);
+    transition: transform 200ms ease, border-color 200ms ease, background 200ms ease;
+}
+
+.contact-modern .contact-links a:hover {
+    transform: translateX(4px);
+    border-color: rgba(117, 151, 255, 0.5);
+    background: rgba(91, 124, 220, 0.11);
+}
+
+.social-mark {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    place-items: center;
+    border-radius: 9px;
+    color: #cbd8ff;
+    background: rgba(91, 124, 220, 0.17);
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.social-arrow {
+    margin-left: auto;
+    color: #879dcf;
+}
+
+.contact-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 24px 0 0;
+    color: #8f9db7;
+    font-size: 0.83rem;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .contact-panel {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .contact-social-area {
+        padding: 25px 0 0;
+        border-top: 1px solid rgba(155, 174, 211, 0.14);
+        border-left: 0;
+    }
+
+    .contact-modern .contact-links a:hover {
+        transform: translateY(-2px);
+    }
+}
+
+@media (hover: none), (pointer: coarse) {
+    .profile-card {
+        transform: none !important;
+        transition: box-shadow 220ms ease;
+    }
+
+    .floating-tag {
+        transform: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-card,
+    .floating-tag,
+    .contact-email-link,
+    .contact-modern .contact-links a {
+        transition: none !important;
+    }
+}
+.brand-icon {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+    display: block;
+}
+
+.social-mark,
+.contact-link-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    flex-shrink: 0;
+}
+
+.gmail-mark {
+    background: rgba(234, 67, 53, 0.12);
+}
+
+.social-link-linkedin .social-mark {
+    background: rgba(10, 102, 194, 0.15);
+}
+
+.social-link-github .social-mark {
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.social-link-whatsapp .social-mark {
+    background: rgba(37, 211, 102, 0.13);
+}
